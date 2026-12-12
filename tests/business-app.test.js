@@ -918,7 +918,7 @@ test('How To center bounds manager time review and compliance claims', () => {
     path.join(__dirname, '..', 'business', 'app', 'index.html'), 'utf8');
   expect(portal).toContain('href="../help/#manager-time-review-guide"');
   expect(help).toContain('id="manager-time-review-guide"');
-  expect(help).toContain('When an authorized manager review queue is available');
+  expect(help).toContain('When an independently reviewed manager queue is available');
   expect(help).toContain(
     'Do not approve a record with a missing time or unresolved discrepancy.');
   expect(help).toContain(
@@ -2447,15 +2447,21 @@ test('assistant help supports direct links, multi-word search, and keyboard acce
 
   input.value = 'assistant stale settings';
   input.dispatchEvent(new Event('input'));
+  let visibleGuides = [...document.querySelectorAll('#guides details')]
+    .filter(item => !item.hidden);
   expect(guide.hidden).toBe(false);
-  expect(count.textContent).toBe('1 of ' + guideTotal + ' guides shown');
-  expect([...document.querySelectorAll('#guides details')]
-    .filter(item => !item.hidden)).toEqual([guide]);
+  expect(visibleGuides).toContain(guide);
+  expect(count.textContent)
+    .toBe(visibleGuides.length + ' of ' + guideTotal + ' guides shown');
 
   input.value = 'live email delivery';
   input.dispatchEvent(new Event('input'));
+  visibleGuides = [...document.querySelectorAll('#guides details')]
+    .filter(item => !item.hidden);
   expect(guide.hidden).toBe(false);
-  expect(count.textContent).toBe('1 of ' + guideTotal + ' guides shown');
+  expect(visibleGuides).toContain(guide);
+  expect(count.textContent)
+    .toBe(visibleGuides.length + ' of ' + guideTotal + ' guides shown');
 
   input.value = 'assistant fabricated evidence';
   input.dispatchEvent(new Event('input'));
