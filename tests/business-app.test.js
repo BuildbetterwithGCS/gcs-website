@@ -922,7 +922,7 @@ test('How To center bounds manager time review and compliance claims', () => {
   expect(help).toContain(
     'Do not approve a record with a missing time or unresolved discrepancy.');
   expect(help).toContain(
-    'does not calculate pay, establish legal compliance, or prove where the employee worked.');
+    'will not calculate pay, establish legal compliance, send email, or prove where the employee worked.');
 });
 
 test('contextual time-clock help opens directly and remains keyboard accessible', () => {
