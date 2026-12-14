@@ -56,3 +56,29 @@ test('launch How To boundaries prohibit unsupported live claims and data entry',
     /subscription is live|payment is collected|email is delivered|provider is verified|production[- ]ready/i,
   );
 });
+
+
+test('runtime readiness guide separates public previews from protected use', () => {
+  const doc = page();
+  const guide = doc.getElementById('runtime-readiness-guide');
+
+  expect(guide).not.toBeNull();
+  expect(guide.textContent).toContain(
+    'public GCS website',
+  );
+  expect(guide.textContent).toContain(
+    'not a protected tenant workspace',
+  );
+  expect(guide.textContent).toContain(
+    'signed provider event has activated the matching tenant entitlement',
+  );
+  expect(guide.textContent).toContain(
+    'Public marketing and deploy-preview availability are not production-runtime evidence',
+  );
+  expect(guide.textContent).toContain(
+    'Coastal pilot acceptance are not verified live',
+  );
+  expect(
+    guide.querySelectorAll('button, input, form, textarea, select'),
+  ).toHaveLength(0);
+});
